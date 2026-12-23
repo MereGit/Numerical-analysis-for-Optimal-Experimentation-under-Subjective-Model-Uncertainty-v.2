@@ -1,0 +1,47 @@
+COMPARATIVE STATICS IN THE INTERVENTION BUDGET omega_p - VALIDATION REPORT
+omega_p in {0.9, 1.3}; details of the 0.9 run: budget_090/validation_report.txt
+
+Python 3.14.3, NumPy 2.4.2, pandas 3.0.0, Matplotlib 3.10.8, Windows-10-10.0.19045-SP0
+
+========================================================================
+VALIDATION TESTS
+========================================================================
+
+[POLICY SETS]
+  PASS  omega_p = 0.9: policy set is exactly the affordable one  (p0 (cost 0), p1 (cost 0.4), p2 (cost 0.9))
+  PASS  omega_p = 0.9: every check of the main pipeline passes, incl. brute-force cross-check  (124 checks)
+  PASS  omega_p = 1.3: policy set is exactly the affordable one  (p0 (cost 0), p1 (cost 0.4), p2 (cost 0.9), p12 (cost 1.3))
+  PASS  omega_p = 1.3: every check of the main pipeline passes, incl. brute-force cross-check  (124 checks)
+
+[REPRODUCTION OF THE BENCHMARK]
+  PASS  omega_p = 1.3 reproduces results/allocation_summary.csv  (max deviation 0.0e+00)
+  PASS  omega_p = 1.3 reproduces results/allocation_type_summary.csv  (max deviation 0.0e+00)
+  PASS  omega_p = 1.3 reproduces results/allocation_values.csv  (max deviation 0.0e+00)
+  PASS  omega_p = 1.3 reproduces results/allocations.csv  (max deviation 0.0e+00)
+  PASS  omega_p = 1.3 reproduces results/contingent_strategies.csv  (max deviation 0.0e+00)
+  PASS  omega_p = 1.3 reproduces results/model_consideration.csv  (max deviation 0.0e+00)
+  PASS  omega_p = 1.3 reproduces results/model_policy_probabilities.csv  (max deviation 0.0e+00)
+  PASS  omega_p = 1.3 reproduces results/numerical_boundary_cases.csv  (max deviation 0.0e+00)
+  PASS  omega_p = 1.3 reproduces results/observational_learning.csv  (max deviation 5.6e-17)
+  PASS  omega_p = 1.3 reproduces results/optimal_allocations.csv  (max deviation 0.0e+00)
+  PASS  omega_p = 1.3 reproduces results/prior_grid.csv  (max deviation 0.0e+00)
+  PASS  omega_p = 1.3 reproduces results/theory_reconsideration_prior_level.csv  (max deviation 0.0e+00)
+  PASS  omega_p = 1.3 reproduces results/theory_reconsideration_signal_audit.csv  (max deviation 0.0e+00)
+  PASS  omega_p = 1.3 reproduces results/uniform_benchmark.csv  (max deviation 0.0e+00)
+  PASS  omega_p = 0.9: all likelihood matrices equal those in results/likelihoods  (152 files, max deviation 0.0e+00)
+  PASS  omega_p = 1.3: all likelihood matrices equal those in results/likelihoods  (152 files, max deviation 0.0e+00)
+  PASS  omega_p = 0.9: observational-learning diagnostics equal results/observational_learning.csv  (max deviation 5.6e-17)
+
+[COMPARATIVE STATICS]
+  PASS  Value of EVERY allocation at every prior is weakly higher with the larger intervention budget  (168402 prior-allocation pairs, min difference 0.0e+00)
+  PASS  Optimal value is weakly increasing in the intervention budget  (min 0.0e+00)
+  PASS  Where 'both' is chosen with positive probability at the optimum under 1.3, the value strictly rises  (206 prior-budget pairs)
+  PASS  No-experiment values of the common strategies do not depend on the intervention budget  (4 strategies)
+  PASS  Affordable benchmark baseline choices are unchanged when 'both' is removed  (1177 priors)
+  PASS  'Both' is never chosen under the smaller budget
+  PASS  optimal_allocations.csv: one row per prior x intervention budget x experimentation budget  (5304 rows)
+
+[FIGURES]
+  PASS  All figures written and non-empty  (20 files)
+
+29/29 validation checks passed, 0 failed, 0 warnings

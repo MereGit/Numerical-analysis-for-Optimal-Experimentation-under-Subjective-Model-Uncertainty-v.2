@@ -1,0 +1,129 @@
+{
+  "command": "python run_intervention_budget.py",
+  "intervention_budgets": [
+    "0.9",
+    "1.3"
+  ],
+  "calibration_overrides": {
+    "0.9": {
+      "omega_p": "0.9",
+      "policies": {
+        "p0": {},
+        "p1": {
+          "X1": 1
+        },
+        "p2": {
+          "X2": 1
+        }
+      },
+      "strategy_tie_order": [
+        1,
+        2,
+        3,
+        0
+      ]
+    },
+    "1.3": {
+      "omega_p": "1.3",
+      "policies": {
+        "p0": {},
+        "p1": {
+          "X1": 1
+        },
+        "p2": {
+          "X2": 1
+        },
+        "p12": {
+          "X1": 1,
+          "X2": 1
+        }
+      },
+      "strategy_tie_order": [
+        1,
+        2,
+        3,
+        4,
+        0
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.4.2",
+    "pandas": "3.0.0",
+    "matplotlib": "3.10.8",
+    "platform": "Windows-10-10.0.19045-SP0"
+  },
+  "random_seed": "none needed: results are deterministic (the cross-check sample uses a fixed seed)",
+  "sha256_note": "text files are hashed with LF line endings; validation reports contain run times and therefore change between runs",
+  "sha256_code": {
+    "run_comparative_statics.py": "984e24b99326b9b9da1ddb1ecd7745b5d8e14faff4211693b40f34e94a14bb7f",
+    "run_intervention_budget.py": "52d7f8305afa79d155b20a1526ce374ef110979a4ce3c8eccb741295851d8489",
+    "causal_experimentation/__init__.py": "21ab8e81330f1fc34a67d330d9af3b1bd4b7b52f99556dc8863380ef82980983",
+    "causal_experimentation/calibration.py": "ff664b5ef6a9d36a0a55218a84fc6af253a5e4b4cd715d11286e990325617e99",
+    "causal_experimentation/exact.py": "5b3cf00b381bc4541d53fe9592bdd0783a0273ab1a7c77a35030db7c4be3a162",
+    "causal_experimentation/experiments.py": "9ff5452e79694b221171995241fe153b3816b532ed51b25f945dd240abc9e05e",
+    "causal_experimentation/export.py": "9b5247e2c5f5471c0d7cd805e09417be7cd0b2bbba24693cce7330dbe113252e",
+    "causal_experimentation/figures.py": "b24bf3b783adb6e0d8917575368260f3f13e7248fc67c0a94c6f5fccbadd1ea7",
+    "causal_experimentation/figures_intervention_budget.py": "524280b813cc5b6052e978a67975fe8083f17583ad75cf99f3402b89f7cefe73",
+    "causal_experimentation/learning.py": "44b3eca115038799c44cb9d328177f2344fa4b22bc54c60b91d77d7d22f24f70",
+    "causal_experimentation/models.py": "6f74ada7f0e29c75f8c54953eaef3c9c34ad50cc8a9787e24a9201132f2694f1",
+    "causal_experimentation/observational.py": "81f3229721c7544ad74646d117de712460e4987b75c375dc7e14f36ded79326e",
+    "causal_experimentation/priors.py": "c79f9ba55ebad23421e25ea2c4cf47901fa82bdb1d4417d1fbce6bb0c0635446",
+    "causal_experimentation/reconsideration.py": "5f5e9ef846f31ac6d1151496f43ce529fbc8b98956f0b9b0923ea1ed5b0f8774",
+    "causal_experimentation/solver.py": "83f15911188f596ad1d9efdab5cd7dba5560916e6ae135f08de6d71d41586109",
+    "causal_experimentation/ternary.py": "5ad1f1d81713170c5672c5d1a9f504e924e3af6e0318611b7c57db009b248657",
+    "causal_experimentation/validation.py": "6a6825b2e9acd4bca65e96601d9c5b0687879645b1867cfad9c2cf8d1c891503",
+    "causal_experimentation/xlsx.py": "ec54da20db2f5cbeeaf5bcb5d72978b73fd516c4959e963f306dcedb42d95d24"
+  },
+  "sha256_results": {
+    "results/intervention_budget/allocation_summary.csv": "2f74f75ef4793939c8b6384e980fa9f7903c05e70ef8af93cfdb7a2aa7d60dbc",
+    "results/intervention_budget/allocation_type_summary.csv": "3f9a74b2ca9038b9025fae1f218691803412ad98c5d8d2271ffbdc5c0f93eed0",
+    "results/intervention_budget/baseline_strategies.csv": "da5d7054a16a2b3f35d4ad50ff56ba064c1c1c8b9d8ff11ca458e0f4e14e5904",
+    "results/intervention_budget/budget_090/allocation_summary.csv": "5d609e3ace808d91e4e38a0b953ee6a2756acda347ae9b314d1e90ef9fd39a8b",
+    "results/intervention_budget/budget_090/allocation_type_summary.csv": "afb1cf108bd01dc6c284d6cdf7c5cc91852762e455a0efac6face363b1cb5cac",
+    "results/intervention_budget/budget_090/allocation_values.csv": "b641d097f7997f56af31fddb92450158fb2230a2d7257250c4b2e8d384ad71c7",
+    "results/intervention_budget/budget_090/allocations.csv": "ccbac1401ddfb619816f08f352e9ad1ee77dc550daa20195631c38e81bb2df1e",
+    "results/intervention_budget/budget_090/calibration.json": "1fd5f7e2796454a84c90122759fb62aed6203db9ea5f3c673bb9e52045efdc12",
+    "results/intervention_budget/budget_090/calibration_overrides.json": "fe6718e04487d7bf5329d21e09820056633e02fa8b432907c327b3cea8149854",
+    "results/intervention_budget/budget_090/contingent_strategies.csv": "b7556c3526cfcfda7927e1b56325cc5db1aaea43f0c1b1c09a70c81874cbb468",
+    "results/intervention_budget/budget_090/model_consideration.csv": "82d82113df025d8f401601a5aa7e1ae828d7ff3f0ae404ad8d0148f0176019d5",
+    "results/intervention_budget/budget_090/model_policy_probabilities.csv": "89865c2824b429276a09eda947263ad53256905aa789d1f3c2cce2d71dc390c1",
+    "results/intervention_budget/budget_090/numerical_boundary_cases.csv": "21cdacbb8567a8c487690436a470b9a2bac2ade227e35f1cb9e990ef915b1a3e",
+    "results/intervention_budget/budget_090/optimal_allocations.csv": "0df7d3d16f6661444c8b49a80914f54d7b0b5d9fa5a0248992faff274b2e2570",
+    "results/intervention_budget/budget_090/prior_grid.csv": "955ce6c80197be20299f5dce8b1e0debcbcdb9025dd126074d93355edb4b76d7",
+    "results/intervention_budget/budget_090/theory_reconsideration.xlsx": "f95073d1ab25c698830553b9de77869c45074816e0ff718541bb473c469c2a70",
+    "results/intervention_budget/budget_090/theory_reconsideration_prior_level.csv": "82e53207266ea187538840bb807a87ebdd6ae753d2d08d8b58b6c44824c6621b",
+    "results/intervention_budget/budget_090/theory_reconsideration_signal_audit.csv": "533c190a8410b1b6691d0af7169f05c60a497962133fe66ef9f9debb8e6ab7d8",
+    "results/intervention_budget/budget_090/uniform_benchmark.csv": "038aab1fbd2cf2b85fe337cb779cb30e064bd1a8a4747488e1616cee1c5af508",
+    "results/intervention_budget/budget_090/validation_report.txt": "8140393d7feabcb507fc143f55f16b750339c1fafdbdfb7983bfe1556c92a0ba",
+    "results/intervention_budget/budget_differences.csv": "d7be8b6b244b99c1ef4053271c437bff85faf7d529fed6d579e7a35423d148be",
+    "results/intervention_budget/contingent_strategies.csv": "5ed7aab005a52b8fc2ba122af4ed515d00f424c8ca4f1edef74c5811ea528be8",
+    "results/intervention_budget/optimal_allocations.csv": "9afe52cefc699750b5fd97a1d12356bb0b1d92c4766edde7c8644ded12f2429c",
+    "results/intervention_budget/theory_reconsideration_prior_level.csv": "b10f2569fc37d4dac0dd9c590265227848164a60cb5d9d85c7062dbcb9ba5884",
+    "results/intervention_budget/uniform_benchmark.csv": "4eaedbb1ab019d73f2da9c031d699398f4e0c1548e7598e9d55efaf9383ec3ab",
+    "results/intervention_budget/validation_report.txt": "6775ea920a754175c710fb0965c937d0d61f472a42945d13a246266affdbc194"
+  },
+  "sha256_figures": {
+    "figures/intervention_budget/baseline_strategy.pdf": "2bb2f3ae93f08c1ecebd37a0d98585c41bd45a4547ec86ac13ae475d49fc5f84",
+    "figures/intervention_budget/baseline_strategy.png": "83e0dbc5a255ed7c67ad7090885922e454c9d0580762f77e3f92bf8be4d4b657",
+    "figures/intervention_budget/budget_comparative_statics.pdf": "7d3f586779b2e76751902f92b87367427dad21b9bc73aff0f6132041c523673c",
+    "figures/intervention_budget/budget_comparative_statics.png": "71aadb7c57c63079d919d4997e1fba1e7a25fa2d39549c847131a539fd5d5387",
+    "figures/intervention_budget/contingent_strategy.pdf": "c0a06b44986311ecb3fba219d4da79f0befc49b728792dc00bd9c9a79b0c3d2f",
+    "figures/intervention_budget/contingent_strategy.png": "bdbe44f6eed2ce5f63a19eedf3ef6a28d5854f6b8530410916fe7ef4d7f49317",
+    "figures/intervention_budget/experimentation_expenditure.pdf": "92f528d0012d4abe5d00a6f2aadf2e16b522df16b7acf3b58714fd9e8a77eb21",
+    "figures/intervention_budget/experimentation_expenditure.png": "4fbc357ee2752a8ee0bcf823d9ef512fe096a41215b21772e233c24295e8d33e",
+    "figures/intervention_budget/experimentation_value.pdf": "69da9c139fcc7f076d7f9e0545c1e2ec4d2e70f7c6ed25ec88bf73d8fc33d1b7",
+    "figures/intervention_budget/experimentation_value.png": "fa248d2e5bacfcaa5378a9ae9c8d0c2e49762337243e94e9c433aa6c29963fa6",
+    "figures/intervention_budget/model_reconsideration.pdf": "b8f2e8c8870f9075890d65067cbea4e085a596cb75fddc9dccc8f9c76a51902f",
+    "figures/intervention_budget/model_reconsideration.png": "eec4a8ef02e67fe6d9d01f6dd63c84325884647c7434c7374670e3b10bfcdae3",
+    "figures/intervention_budget/optimal_allocation.pdf": "7eb3fed639d65f40675899c7c598871a2918ce0ba0f7e9e2d044d23bc1affae0",
+    "figures/intervention_budget/optimal_allocation.png": "7a20a96458647de9a453ec6b92c18c268e4a3abfa0588f6447e22fcc63b1a61b",
+    "figures/intervention_budget/optimal_experimental_scales.pdf": "aac70b1f76352533daf286042af4a2015e9461841a4af0295f271cd1fadf6ced",
+    "figures/intervention_budget/optimal_experimental_scales.png": "a65b47bd312d416306fca10ed915dabe3c2d2e76681d67da85a86ade679a4900",
+    "figures/intervention_budget/strategic_response.pdf": "f67f62f2f5cd3c019ad5008f4ad9208d8ef095d1c1e26fbaeae01fe5888c72c5",
+    "figures/intervention_budget/strategic_response.png": "c0075806fd8de8d5c0db01352627678f62e3693a65af029208ac2df3af17b174",
+    "figures/intervention_budget/theory_reconsideration.pdf": "64fad18ab0f57c1145f319b0de4cdc803d0a2c6f6033134d3fe9af666243eb90",
+    "figures/intervention_budget/theory_reconsideration.png": "6aaee1962d211bdc1c79ce177fc39ea437aecd99fe4f97e9e22c4bddb6706368"
+  }
+}

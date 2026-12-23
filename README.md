@@ -8,6 +8,7 @@ Exact numerical comparative statics for a decision-maker who is uncertain about 
 |---|---|
 | **Prior** over the three initially considered models θ₁ = (T1, h5), θ₂ = (T3, h3), θ₃ = (T6, h67): 1,326 points covering the prior simplex, plus the uniform prior (the other 35 models keep a small fixed prior) | **Optimal allocation** of experiments (observational draws and interventional tests) |
 | **Experimentation budget**: 0.10 and 0.20 (million euros) | **Optimal strategy** (invest or not, and which intervention) before experimenting and after each experimental result |
+| **Intervention budget** ω_p: 0.90 and 1.30 (million euros) — [extension](#️-extension-the-intervention-budget) | The same outcomes, compared across the two intervention budgets |
 
 A firm decides whether to invest (and whether to intervene on *employee training* X1 and/or *process quality* X2) when the success of the investment depends on which of 38 causal models (8 DAGs × admissible observational distributions) is true. Before deciding, it can buy experiments: observational draws of (X1, X2, XD) and interventional tests of four causal relationships. Beliefs are updated over **all 38 models**; only models with posterior > *d* = 1/50 are then *considered* when choosing a strategy.
 
@@ -25,6 +26,7 @@ Everything is computed by exact enumeration of allocations and signals (no Monte
 | Check that the computation is trustworthy | [`results/validation_report.txt`](results/validation_report.txt) |
 | Know every parameter and convention used | [`results/calibration.json`](results/calibration.json) |
 | Get the optimal experiment for each prior | [`results/optimal_allocations.csv`](results/optimal_allocations.csv) |
+| See the effect of the intervention budget | [`figures/intervention_budget/optimal_allocation.png`](figures/intervention_budget/optimal_allocation.png) and [`figures/intervention_budget/contingent_strategy.png`](figures/intervention_budget/contingent_strategy.png) |
 | Understand which excluded theories come back, and why | [`results/theory_reconsideration.xlsx`](results/theory_reconsideration.xlsx) |
 | Reproduce or change the analysis | [How to run](#️-how-to-run) below |
 
@@ -33,6 +35,37 @@ Everything is computed by exact enumeration of allocations and signals (no Monte
 > - Observational experiments are never optimal: informative signals push many low-prior models over the consideration threshold, and information frequently *lowers* value before cost.
 > - After an optimal test, the decision is a go/no-go on intervening on X2: positive result → invest with intervention on X2; negative → do not invest.
 > - With a **uniform prior over all 38 models**, no experiment is worth its cost and the firm does not invest.
+
+---
+
+## 🎚️ Extension: the intervention budget
+
+This repository extends the submitted analysis (commit `6ea0c63`), which fixes the intervention budget at ω_p = 1.30. The extension solves the same 1,326 priors for two values of ω_p.
+
+| Symbol | Budget | Limits | Values |
+|---|---|---|---|
+| ω_E | **Experimentation** budget | Spending on experiments *before* deciding | 0.10, 0.20 |
+| ω_p | **Intervention** budget | Cost of the policy implemented *when investing* (X1 costs 0.4, X2 costs 0.9) | 0.90, 1.30 |
+
+With ω_p = 1.30 the firm can intervene on X1, on X2 or on both. With ω_p = 0.90 it can intervene on either one, but not on both (cost 1.3). Nothing else changes.
+
+**Results** (number of grid priors out of 1,326; identical under ω_E = 0.10 and 0.20)
+
+| | ω_p = 0.90 | ω_p = 1.30 |
+|---|---|---|
+| Optimal allocation: no experiment | 917 (69.2 %) | 959 (72.3 %) |
+| Optimal allocation: one X2→XD test | 220 (16.6 %) | 214 (16.1 %) |
+| Optimal allocation: one X1→X2 test | 189 (14.3 %) | 153 (11.5 %) |
+| Strategy before experimenting: do not invest | 688 | 660 |
+| Strategy before experimenting: invest, intervene on X2 | 638 | 517 |
+| Strategy before experimenting: invest, intervene on both | not affordable | 149 |
+
+- **A tighter intervention budget leads to more experimentation, never less.** At 42 priors a test is optimal only under ω_p = 0.90 (36 X1→X2 tests, 6 X2→XD tests); there is no prior where the opposite holds. In this region, close to θ₃ = (T6, h67), the firm with the larger budget invests and intervenes on both variables without testing.
+- **The larger budget raises the optimal value at 103 priors**, all with weight on θ₃ of at least 0.46, by at most 0.093 million euros. At the other 1,223 priors the value is the same.
+- **After a test, the decision is the same under both budgets**: positive result → invest with intervention on X2; negative → do not invest. "Both" is only ever chosen without testing.
+- The uniform prior (1/3, 1/3, 1/3) has the same solution under both budgets.
+
+**Reproducibility.** `python run_intervention_budget.py` regenerates every table and figure of the extension. The computation is deterministic. The ω_p = 1.30 run is required to reproduce the submitted tables in `results/`, and [`results/intervention_budget/validation_report.txt`](results/intervention_budget/validation_report.txt) lists all checks. [`manifest.json`](results/intervention_budget/manifest.json) records package versions, calibration overrides and SHA-256 checksums of the code, tables and figures. The submitted tables and figures are unchanged. One line of `run_comparative_statics.py` was edited: a validation check now re-reads a CSV with an exact parser, because the default parser of pandas 3.0.0 is not exact.
 
 ---
 
@@ -63,16 +96,21 @@ Experimenting under model uncertainty/
 ├── README.md                         ← you are here
 ├── run_comparative_statics.py        ← main analysis (grid of priors, both budgets)
 ├── run_uniform_all_models.py         ← side example: uniform prior over all 38 models
+├── run_intervention_budget.py        ← extension: intervention budgets 0.90 and 1.30
+├── requirements.txt                  ← package versions used for the extension
 ├── causal_experimentation/           ← the Python package (solver and helpers)
 ├── results/                          ← every numerical output
 │   ├── likelihoods/                  ← every likelihood matrix used by the solver
 │   │   ├── observational_scales/     ← ordered-draw likelihoods, n_o = 0…5
 │   │   ├── interventional/           ← one matrix per relationship × scale
 │   │   └── joint/                    ← one matrix per experimental allocation (127)
+│   ├── intervention_budget/          ← outputs of run_intervention_budget.py
+│   │   └── budget_090/               ← full tables for ω_p = 0.90 (ω_p = 1.30 is results/ itself)
 │   └── uniform_all_models/           ← outputs of run_uniform_all_models.py
 │       ├── budget_010/
 │       └── budget_020/
 └── figures/                          ← publication figures (PNG 300 dpi + PDF)
+    └── intervention_budget/          ← the same figures, comparing ω_p = 0.90 and 1.30
 ```
 
 ---
@@ -87,6 +125,8 @@ Experimenting under model uncertainty/
 |---|---|
 | 🐍 `run_comparative_statics.py` | Runs the full analysis: builds models and likelihoods, solves every prior and budget, exports all tables and figures, validates everything. |
 | 🐍 `run_uniform_all_models.py` | Solves one budget (`BUDGET` at the top) for a uniform prior over all 38 models; prints the result and writes two CSVs. |
+| 🐍 `run_intervention_budget.py` | Extension: solves the prior grid for ω_p = 0.90 and 1.30, checks the latter against `results/`, writes the comparison tables, figures and manifest. |
+| ⚙️ `requirements.txt` | Exact package versions used for the extension. |
 | 📘 `README.md` | This guide. |
 
 ### `causal_experimentation/` — the package
@@ -105,6 +145,7 @@ Experimenting under model uncertainty/
 | 🐍 `validation.py` | All validation checks and an independent brute-force re-implementation of the solver used as a cross-check. |
 | 🐍 `export.py` | Builds every exported CSV table, including the likelihood matrices. |
 | 🐍 `figures.py` | Draws all figures; text size is set by `FONT_SCALE`. |
+| 🐍 `figures_intervention_budget.py` | Figures comparing the two intervention budgets; reuses the palette, layout and functions of `figures.py`. |
 | 🐍 `ternary.py` | Reusable ternary-plot helpers (barycentric grid, ticks, nearest-neighbour cells). |
 | 🐍 `xlsx.py` | Small dependency-free writer for `.xlsx` workbooks. |
 | 🐍 `__init__.py` | Package description and module overview. |
@@ -167,6 +208,23 @@ Experimenting under model uncertainty/
 | 📊 `budget_020/allocations.csv` | Budget 0.20: the 127 allocations. |
 | 📊 `budget_020/signal_strategies.csv` | Budget 0.20: optimal strategy after each of the 45,449 signals. |
 
+### `results/intervention_budget/` — extension
+
+The first column of every comparison table is `intervention_budget` (ω_p); `experiment_budget` is ω_E as elsewhere.
+
+| File | Contents |
+|---|---|
+| 📊 `optimal_allocations.csv` | One row per prior × ω_p × ω_E (5,304), same columns as `results/optimal_allocations.csv`. |
+| 📊 `contingent_strategies.csv` | Optimal strategy before experimenting and after each test result. |
+| 📊 `baseline_strategies.csv` | Value of every strategy without experimentation and the optimal one, per prior × ω_p (empty value = not affordable). |
+| 📊 `budget_differences.csv` | Per prior × ω_E: outcomes at ω_p = 1.30 minus outcomes at 0.90, and flags for changed choices. |
+| 📊 `allocation_summary.csv`, `allocation_type_summary.csv` | Share of priors and average diagnostics by optimal allocation / experiment type. |
+| 📊 `theory_reconsideration_prior_level.csv` | Probability that each initially excluded theory is reconsidered. |
+| 📊 `uniform_benchmark.csv` | Solution at the uniform prior (1/3, 1/3, 1/3). |
+| ✅ `validation_report.txt` | Checks of the comparison, including the reproduction of the submitted tables. |
+| ⚙️ `manifest.json` | Command, versions, calibration overrides and SHA-256 checksums. |
+| 📁 `budget_090/` | Complete output of the main analysis at ω_p = 0.90 (same files as `results/`) and the `calibration_overrides.json` that produced it. The likelihood matrices and `observational_learning.csv` do not depend on ω_p and are not duplicated. |
+
 ### `figures/` — each figure is saved as `.png` (300 dpi) and `.pdf`
 
 | Figure | What it shows |
@@ -186,13 +244,17 @@ Experimenting under model uncertainty/
 | 🖼️ `observational_posterior_entropy` | Remaining uncertainty about the observational distribution as draws accumulate. |
 | 🖼️ `true_parameterization_identification` | Probability that the true distribution becomes the posterior mode, exceeds ½, or stays considered. |
 
+### `figures/intervention_budget/` — extension
+
+`optimal_allocation`, `contingent_strategy`, `baseline_strategy`, `optimal_experimental_scales`, `experimentation_expenditure`, `experimentation_value`, `strategic_response`, `model_reconsideration`, `theory_reconsideration` and `budget_comparative_statics` have the same names, content and colours as above, but compare ω_p = 0.90 with ω_p = 1.30 instead of the two experimentation budgets. The observational figures do not depend on ω_p and are not repeated.
+
 > **How to read the ternary figures.** Each triangle is the set of prior weights on the three initially considered models: the top vertex is θ₁ = (T1, h5), bottom-left θ₂ = (T3, h3), bottom-right θ₃ = (T6, h67). Each hexagonal cell is one computed prior — nothing is interpolated. The blank band near the edges contains priors outside the studied range (a weight below 0.05). The open circle marks the uniform prior.
 
 ---
 
 ## ▶️ How to run
 
-Requires Python ≥ 3.10 with NumPy, pandas and Matplotlib (developed with Python 3.15, NumPy 2.5, pandas 3.1, Matplotlib 3.11). No other packages are needed.
+Requires Python ≥ 3.10 with NumPy, pandas and Matplotlib (developed with Python 3.15, NumPy 2.5, pandas 3.1, Matplotlib 3.11). No other packages are needed. The extension was run with the versions in `requirements.txt` (`pip install -r requirements.txt`).
 
 | Command | What happens | Time |
 |---|---|---|
@@ -201,6 +263,8 @@ Requires Python ≥ 3.10 with NumPy, pandas and Matplotlib (developed with Pytho
 | `python run_comparative_statics.py --G 20 --no-figures` | Coarser prior grid, tables only (quick test). | < 1 min |
 | `python run_comparative_statics.py --calibration my.json` | Same analysis with parameters overridden from a JSON file. | ≈ 2.5 min |
 | `python run_uniform_all_models.py` | Uniform prior over all 38 models for the budget set in the script. | ≈ 2 s |
+| `python run_intervention_budget.py` | Extension: both intervention budgets, all tables and figures in `intervention_budget/`. | ≈ 10 min (4 cores) |
+| `python run_intervention_budget.py --figures-only` | Redraws the extension figures from the saved tables. | < 1 min |
 
 The full run ends with `Validation: N/N validation checks passed`; it exits with an error code if any check fails.
 

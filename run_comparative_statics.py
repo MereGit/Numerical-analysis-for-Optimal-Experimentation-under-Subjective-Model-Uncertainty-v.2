@@ -369,7 +369,8 @@ def main(argv=None) -> int:
     idx = pd.read_csv(res / "likelihoods" / "likelihood_index.csv")
     V.check("LIKELIHOOD EXPORTS", "likelihood_index rows = allocations, signal counts match",
             len(idx) == cache.n_alloc and (idx["number_of_signals"].to_numpy() == cache.n_rows).all())
-    j5 = pd.read_csv(res / "likelihoods" / "observational_scales" / f"n_o_{cache.max_n_o}.csv")
+    j5 = pd.read_csv(res / "likelihoods" / "observational_scales" / f"n_o_{cache.max_n_o}.csv",
+                     float_precision="round_trip")          # the default parser is not exact in every pandas version
     model_cols = [m.column for m in space.models]
     V.check("LIKELIHOOD EXPORTS", f"Exported n_o={cache.max_n_o} matrix round-trips exactly",
             np.array_equal(j5[model_cols].to_numpy(), cache.obs_lik[cache.max_n_o]), f"{len(j5)} ordered sequences")
