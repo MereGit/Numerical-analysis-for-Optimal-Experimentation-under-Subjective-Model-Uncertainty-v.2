@@ -27,6 +27,7 @@ Everything is computed by exact enumeration of allocations and signals (no Monte
 | Know every parameter and convention used | [`results/calibration.json`](results/calibration.json) |
 | Get the optimal experiment for each prior | [`results/optimal_allocations.csv`](results/optimal_allocations.csv) |
 | See the effect of the intervention budget | [`figures/intervention_budget/optimal_allocation.png`](figures/intervention_budget/optimal_allocation.png) and [`figures/intervention_budget/contingent_strategy.png`](figures/intervention_budget/contingent_strategy.png) |
+| See whether experiments and interventions are substitutes | [`figures/cost_comparative_statics/cross_cost_effects.png`](figures/cost_comparative_statics/cross_cost_effects.png) |
 | Understand which excluded theories come back, and why | [`results/theory_reconsideration.xlsx`](results/theory_reconsideration.xlsx) |
 | Reproduce or change the analysis | [How to run](#️-how-to-run) below |
 
@@ -69,6 +70,40 @@ With ω_p = 1.30 the firm can intervene on X1, on X2 or on both. With ω_p = 0.9
 
 ---
 
+## 💶 Extension: costs — are experiments and interventions substitutes?
+
+The payoff is linear: investing with policy *p* under model θ yields *R*·π_θ(*p*) − *K* − *c*(*p*), and experiments cost κ_O per observational draw and κ_I per unit of test. Costs therefore never change beliefs, only choices. This extension varies one price at a time over the same 1,326 priors:
+
+| Cost | Benchmark | Range |
+|---|---|---|
+| *k*₁, intervening on X1 | 0.40 | 0.00 – 0.90 |
+| *k*₂, intervening on X2 | 0.90 | 0.30 – 1.50 |
+| κ_I, one unit of test | 0.05 | 0.02 – 0.20, crossed with every value above |
+
+Both budgets are lifted and the menu of 127 allocations is fixed. With ω_p = 1.30, any increase in *k*₁ or *k*₂ would make "both" unaffordable, and the response would come from the budget rather than the price.
+
+**Definition.** Two activities are *substitutes* at a prior if one rises when the other becomes more expensive, and *complements* if it falls.
+
+**Results** (number of grid priors out of 1,326)
+
+| Price increase | Response of | Rises (substitutes) | Falls (complements) |
+|---|---|---|---|
+| *k*₁: 0.20 → 0.50 | number of tests | 318 | 0 |
+| κ_I: 0.02 → 0.11 | probability of intervening on X1 | 61 | 0 |
+| *k*₂: 0.60 → 1.20 | number of tests | 336 | 303 |
+| κ_I: 0.02 → 0.11 | probability of intervening on X2 | 248 | 321 |
+
+- **Experiments and the intervention on X1 are substitutes.** Priors with a test: 91, 262, 367 and 409 at *k*₁ = 0.20, 0.30, 0.40 and 0.50; none at *k*₁ ≤ 0.05. From *k*₁ = 0.50 on, "both" is no longer chosen and the solution is that of the intervention budget 0.90. Over the 18 steps of the *k*₁ grid there is one exception: a single prior stops testing between 0.30 and 0.35.
+- **For the intervention on X2, the sign depends on what the firm would do without testing.** In both *k*₂ and κ_I comparisons, every prior where it would invest (at benchmark costs) shows substitution or no change, and every prior where it would not invest shows complementarity or no change. In the first case a test can only stop the intervention; in the second it can only trigger it.
+- **The number of priors with a test is not monotone in *k*₂**: 337, 367, 370 and 111 at *k*₂ = 0.60, 0.90, 1.20 and 1.40, and none from 1.45 on.
+- **Averages around the benchmark agree in both directions**, as price theory requires for linear payoffs. For X1, ∂(tests)/∂*k*₁ ≈ 0.63 and ∂P(X1)/∂κ_I ≈ 0.68; for X2, −0.56 and −0.75 (central differences over the grid).
+
+At *k*₁ = 0.30, investing with an intervention on X1 alone yields exactly zero under all three initial models. The firm is indifferent, and the tie rule (invest) decides; read the X1 region of `k1/baseline_strategy` at 0.30 accordingly.
+
+**Reproducibility.** `python run_cost_comparative_statics.py` regenerates everything. The module `cost_sweep.py` computes the posteriors once and re-uses them for all 817 cost vectors. [`results/cost_comparative_statics/validation_report.txt`](results/cost_comparative_statics/validation_report.txt) shows that it reproduces the full solver at the benchmark and at the intervention budget 0.90, matches the independent brute-force implementation in exact arithmetic, and satisfies the bounds implied by the convexity of *V*\* in costs at every prior. [`manifest.json`](results/cost_comparative_statics/manifest.json) records versions and checksums.
+
+---
+
 ## 🗺️ How the pieces fit together
 
 ```mermaid
@@ -97,19 +132,22 @@ Experimenting under model uncertainty/
 ├── run_comparative_statics.py        ← main analysis (grid of priors, both budgets)
 ├── run_uniform_all_models.py         ← side example: uniform prior over all 38 models
 ├── run_intervention_budget.py        ← extension: intervention budgets 0.90 and 1.30
-├── requirements.txt                  ← package versions used for the extension
+├── run_cost_comparative_statics.py   ← extension: costs k1, k2 and kappa_I
+├── requirements.txt                  ← package versions used for the extensions
 ├── causal_experimentation/           ← the Python package (solver and helpers)
 ├── results/                          ← every numerical output
 │   ├── likelihoods/                  ← every likelihood matrix used by the solver
 │   │   ├── observational_scales/     ← ordered-draw likelihoods, n_o = 0…5
 │   │   ├── interventional/           ← one matrix per relationship × scale
 │   │   └── joint/                    ← one matrix per experimental allocation (127)
+│   ├── cost_comparative_statics/     ← outputs of run_cost_comparative_statics.py
 │   ├── intervention_budget/          ← outputs of run_intervention_budget.py
 │   │   └── budget_090/               ← full tables for ω_p = 0.90 (ω_p = 1.30 is results/ itself)
 │   └── uniform_all_models/           ← outputs of run_uniform_all_models.py
 │       ├── budget_010/
 │       └── budget_020/
 └── figures/                          ← publication figures (PNG 300 dpi + PDF)
+    ├── cost_comparative_statics/     ← prior-simplex figures comparing costs (k1/, k2/, kappa_I/, k1_kappa_I/)
     └── intervention_budget/          ← the same figures, comparing ω_p = 0.90 and 1.30
 ```
 
@@ -126,7 +164,8 @@ Experimenting under model uncertainty/
 | 🐍 `run_comparative_statics.py` | Runs the full analysis: builds models and likelihoods, solves every prior and budget, exports all tables and figures, validates everything. |
 | 🐍 `run_uniform_all_models.py` | Solves one budget (`BUDGET` at the top) for a uniform prior over all 38 models; prints the result and writes two CSVs. |
 | 🐍 `run_intervention_budget.py` | Extension: solves the prior grid for ω_p = 0.90 and 1.30, checks the latter against `results/`, writes the comparison tables, figures and manifest. |
-| ⚙️ `requirements.txt` | Exact package versions used for the extension. |
+| 🐍 `run_cost_comparative_statics.py` | Extension: solves the prior grid for 817 cost vectors, validates, writes tables, figures and manifest. |
+| ⚙️ `requirements.txt` | Exact package versions used for the extensions. |
 | 📘 `README.md` | This guide. |
 
 ### `causal_experimentation/` — the package
@@ -146,6 +185,8 @@ Experimenting under model uncertainty/
 | 🐍 `export.py` | Builds every exported CSV table, including the likelihood matrices. |
 | 🐍 `figures.py` | Draws all figures; text size is set by `FONT_SCALE`. |
 | 🐍 `figures_intervention_budget.py` | Figures comparing the two intervention budgets; reuses the palette, layout and functions of `figures.py`. |
+| 🐍 `cost_sweep.py` | Solves many cost vectors in one pass over the posteriors; exact treatment of boundary cases and ties. |
+| 🐍 `figures_cost_sweep.py` | Prior-simplex figures comparing costs; same palette and layout as `figures.py`. |
 | 🐍 `ternary.py` | Reusable ternary-plot helpers (barycentric grid, ticks, nearest-neighbour cells). |
 | 🐍 `xlsx.py` | Small dependency-free writer for `.xlsx` workbooks. |
 | 🐍 `__init__.py` | Package description and module overview. |
@@ -225,6 +266,16 @@ The first column of every comparison table is `intervention_budget` (ω_p); `exp
 | ⚙️ `manifest.json` | Command, versions, calibration overrides and SHA-256 checksums. |
 | 📁 `budget_090/` | Complete output of the main analysis at ω_p = 0.90 (same files as `results/`) and the `calibration_overrides.json` that produced it. The likelihood matrices and `observational_learning.csv` do not depend on ω_p and are not duplicated. |
 
+### `results/cost_comparative_statics/` — extension
+
+| File | Contents |
+|---|---|
+| 📊 `optimal_solutions.csv` | One row per prior and cost vector: optimal allocation, values, strategy before experimenting, strategy probabilities, expected intervention cost. Covers every one-at-a-time cost change and the *k*₁ × κ_I combinations shown in the figures. |
+| 📊 `cost_grid_summary.csv` | Averages for all 817 cost vectors, over all priors and by benchmark strategy before experimenting. |
+| 📊 `cross_cost_effects.csv` | Per prior: change in one activity when the other becomes more expensive (positive = substitutes). |
+| ✅ `validation_report.txt` | Reproduction of earlier results, brute-force cross-check and price-theory checks. |
+| ⚙️ `manifest.json` | Cost grids, versions and SHA-256 checksums. |
+
 ### `figures/` — each figure is saved as `.png` (300 dpi) and `.pdf`
 
 | Figure | What it shows |
@@ -248,6 +299,16 @@ The first column of every comparison table is `intervention_budget` (ω_p); `exp
 
 `optimal_allocation`, `contingent_strategy`, `baseline_strategy`, `optimal_experimental_scales`, `experimentation_expenditure`, `experimentation_value`, `strategic_response`, `model_reconsideration`, `theory_reconsideration` and `budget_comparative_statics` have the same names, content and colours as above, but compare ω_p = 0.90 with ω_p = 1.30 instead of the two experimentation budgets. The observational figures do not depend on ω_p and are not repeated.
 
+### `figures/cost_comparative_statics/` — extension
+
+| Figure | What it shows |
+|---|---|
+| 🖼️ `cross_cost_effects` | Where on the simplex experiments and interventions are substitutes (blue) or complements (red). |
+| 🖼️ `k1/`, `k2/`, `kappa_I/` `optimal_allocation` | Optimal experiments at four levels of each cost. |
+| 🖼️ `k1/`, `k2/` `baseline_strategy` | Strategy without experimentation at four cost levels (it does not depend on κ_I). |
+| 🖼️ `k1/`, `k2/`, `kappa_I/` `strategic_response` | Probability of investing, of intervening on X2 only and on both, and net value of experimentation. |
+| 🖼️ `k1_kappa_I/optimal_allocation` | Optimal experiments for all 16 combinations of four *k*₁ and four κ_I levels. |
+
 > **How to read the ternary figures.** Each triangle is the set of prior weights on the three initially considered models: the top vertex is θ₁ = (T1, h5), bottom-left θ₂ = (T3, h3), bottom-right θ₃ = (T6, h67). Each hexagonal cell is one computed prior — nothing is interpolated. The blank band near the edges contains priors outside the studied range (a weight below 0.05). The open circle marks the uniform prior.
 
 ---
@@ -264,6 +325,7 @@ Requires Python ≥ 3.10 with NumPy, pandas and Matplotlib (developed with Pytho
 | `python run_comparative_statics.py --calibration my.json` | Same analysis with parameters overridden from a JSON file. | ≈ 2.5 min |
 | `python run_uniform_all_models.py` | Uniform prior over all 38 models for the budget set in the script. | ≈ 2 s |
 | `python run_intervention_budget.py` | Extension: both intervention budgets, all tables and figures in `intervention_budget/`. | ≈ 10 min (4 cores) |
+| `python run_cost_comparative_statics.py` | Extension: all cost comparisons, tables and figures (`--figures-only` redraws the figures). | ≈ 2 min (4 cores) |
 | `python run_intervention_budget.py --figures-only` | Redraws the extension figures from the saved tables. | < 1 min |
 
 The full run ends with `Validation: N/N validation checks passed`; it exits with an error code if any check fails.

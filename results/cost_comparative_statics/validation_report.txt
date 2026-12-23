@@ -1,0 +1,36 @@
+COMPARATIVE STATICS IN COSTS (k1, k2, kappa_I) - VALIDATION REPORT
+
+Python 3.14.3, NumPy 2.4.2, pandas 3.0.0, Windows-10-10.0.19045-SP0
+Cost vectors: 817; priors: 1326; strategy near-ties resolved exactly: 24823
+
+========================================================================
+VALIDATION TESTS
+========================================================================
+
+[REPRODUCTION OF EARLIER RESULTS (full solver)]
+  PASS  benchmark: gross value of every allocation at every prior  (max deviation 3.0e-15)
+  PASS  benchmark: optimal allocation and strategy before experimenting  (1326 priors)
+  PASS  benchmark: strategy probabilities at the optimum  (max deviation 0.0e+00)
+  PASS  k1 = 0.80 equals the intervention budget 0.90 ('both' never worth it): gross value of every allocation at every prior  (max deviation 3.0e-15)
+  PASS  k1 = 0.80 equals the intervention budget 0.90 ('both' never worth it): optimal allocation and strategy before experimenting  (1326 priors)
+  PASS  k1 = 0.80 equals the intervention budget 0.90 ('both' never worth it): strategy probabilities at the optimum  (max deviation 0.0e+00)
+
+[BRUTE-FORCE CROSS-CHECK (exact rational arithmetic, independent implementation)]
+  PASS  k1 = 0.00, k2 = 0.90, prior 1040: gross value of 83 allocations  (max deviation 1.6e-15)
+  PASS  k1 = 0.20, k2 = 0.90, prior 716: gross value of 83 allocations  (max deviation 1.4e-15)
+  PASS  k1 = 0.50, k2 = 0.90, prior 1246: gross value of 83 allocations  (max deviation 4.8e-16)
+  PASS  k1 = 0.40, k2 = 0.60, prior 1101: gross value of 83 allocations  (max deviation 1.1e-15)
+  PASS  k1 = 0.40, k2 = 1.20, prior 1201: gross value of 83 allocations  (max deviation 3.5e-16)
+  PASS  k1 = 0.40, k2 = 1.40, prior 1287: gross value of 83 allocations  (max deviation 0.0e+00)
+
+[PRICE THEORY (V* is convex in costs; minus its slope is the demand)]
+  PASS  k1: demand x step bounds the fall in V* on every interval, at every prior  (453492 intervals)
+  PASS  k1: P(intervene on X1) never increases in its own cost
+  PASS  k2: demand x step bounds the fall in V* on every interval, at every prior  (604656 intervals)
+  PASS  k2: P(intervene on X2) never increases in its own cost
+  PASS  kappa_I: demand x step bounds the fall in V* on every interval, at every prior  (1026324 intervals)
+  PASS  kappa_I: number of tests never increases in its own cost
+  PASS  Strategy probabilities sum to 1
+  PASS  Experimentation is never worth less than deciding immediately
+
+20/20 validation checks passed, 0 failed, 0 warnings

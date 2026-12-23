@@ -1,0 +1,170 @@
+{
+  "command": "python run_cost_comparative_statics.py",
+  "costs": {
+    "k1": [
+      "0.00",
+      "0.05",
+      "0.10",
+      "0.15",
+      "0.20",
+      "0.25",
+      "0.30",
+      "0.35",
+      "0.40",
+      "0.45",
+      "0.50",
+      "0.55",
+      "0.60",
+      "0.65",
+      "0.70",
+      "0.75",
+      "0.80",
+      "0.85",
+      "0.90"
+    ],
+    "k2": [
+      "0.30",
+      "0.35",
+      "0.40",
+      "0.45",
+      "0.50",
+      "0.55",
+      "0.60",
+      "0.65",
+      "0.70",
+      "0.75",
+      "0.80",
+      "0.85",
+      "0.90",
+      "0.95",
+      "1.00",
+      "1.05",
+      "1.10",
+      "1.15",
+      "1.20",
+      "1.25",
+      "1.30",
+      "1.35",
+      "1.40",
+      "1.45",
+      "1.50"
+    ],
+    "kappa_I": [
+      "0.02",
+      "0.03",
+      "0.04",
+      "0.05",
+      "0.06",
+      "0.07",
+      "0.08",
+      "0.09",
+      "0.10",
+      "0.11",
+      "0.12",
+      "0.13",
+      "0.14",
+      "0.15",
+      "0.16",
+      "0.17",
+      "0.18",
+      "0.19",
+      "0.20"
+    ],
+    "benchmark": {
+      "k1": "0.40",
+      "k2": "0.90",
+      "kappa_I": "0.05"
+    },
+    "figure_levels": {
+      "k1": [
+        "0.20",
+        "0.30",
+        "0.40",
+        "0.50"
+      ],
+      "k2": [
+        "0.60",
+        "0.90",
+        "1.20",
+        "1.40"
+      ],
+      "kappa_I": [
+        "0.02",
+        "0.05",
+        "0.08",
+        "0.11"
+      ]
+    },
+    "increases": {
+      "k1": [
+        "0.20",
+        "0.50"
+      ],
+      "k2": [
+        "0.60",
+        "1.20"
+      ],
+      "kappa_I": [
+        "0.02",
+        "0.11"
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.4.2",
+    "pandas": "3.0.0",
+    "matplotlib": "3.10.8",
+    "platform": "Windows-10-10.0.19045-SP0"
+  },
+  "sha256_note": "text files are hashed with LF line endings",
+  "sha256_code": {
+    "run_cost_comparative_statics.py": "a847dc44369a1a63d21ab00196aeaad2cf71fa4c563a7b37ecce1092472dcb8d",
+    "causal_experimentation/__init__.py": "21ab8e81330f1fc34a67d330d9af3b1bd4b7b52f99556dc8863380ef82980983",
+    "causal_experimentation/calibration.py": "ff664b5ef6a9d36a0a55218a84fc6af253a5e4b4cd715d11286e990325617e99",
+    "causal_experimentation/cost_sweep.py": "2ccd00afba735797393aaebd53cd7739d9e0a25d67b0b026d667281446e4e876",
+    "causal_experimentation/exact.py": "5b3cf00b381bc4541d53fe9592bdd0783a0273ab1a7c77a35030db7c4be3a162",
+    "causal_experimentation/experiments.py": "9ff5452e79694b221171995241fe153b3816b532ed51b25f945dd240abc9e05e",
+    "causal_experimentation/export.py": "9b5247e2c5f5471c0d7cd805e09417be7cd0b2bbba24693cce7330dbe113252e",
+    "causal_experimentation/figures.py": "b24bf3b783adb6e0d8917575368260f3f13e7248fc67c0a94c6f5fccbadd1ea7",
+    "causal_experimentation/figures_cost_sweep.py": "989d0f0009993184d31eb23e784d322e609eb09ef5a7e4bb6d5f297e7d56c1c2",
+    "causal_experimentation/figures_intervention_budget.py": "524280b813cc5b6052e978a67975fe8083f17583ad75cf99f3402b89f7cefe73",
+    "causal_experimentation/learning.py": "44b3eca115038799c44cb9d328177f2344fa4b22bc54c60b91d77d7d22f24f70",
+    "causal_experimentation/models.py": "6f74ada7f0e29c75f8c54953eaef3c9c34ad50cc8a9787e24a9201132f2694f1",
+    "causal_experimentation/observational.py": "81f3229721c7544ad74646d117de712460e4987b75c375dc7e14f36ded79326e",
+    "causal_experimentation/priors.py": "c79f9ba55ebad23421e25ea2c4cf47901fa82bdb1d4417d1fbce6bb0c0635446",
+    "causal_experimentation/reconsideration.py": "5f5e9ef846f31ac6d1151496f43ce529fbc8b98956f0b9b0923ea1ed5b0f8774",
+    "causal_experimentation/solver.py": "83f15911188f596ad1d9efdab5cd7dba5560916e6ae135f08de6d71d41586109",
+    "causal_experimentation/ternary.py": "5ad1f1d81713170c5672c5d1a9f504e924e3af6e0318611b7c57db009b248657",
+    "causal_experimentation/validation.py": "6a6825b2e9acd4bca65e96601d9c5b0687879645b1867cfad9c2cf8d1c891503",
+    "causal_experimentation/xlsx.py": "ec54da20db2f5cbeeaf5bcb5d72978b73fd516c4959e963f306dcedb42d95d24"
+  },
+  "sha256_results": {
+    "results/cost_comparative_statics/cost_grid_summary.csv": "605db048953c4223c42b5a49a7cef859f60f6dbb415f0883a497d9b2b220ac2f",
+    "results/cost_comparative_statics/cross_cost_effects.csv": "97a427e908e451e72367fe47021d98e848b5805bf6ece7e62b908232c0d53c9a",
+    "results/cost_comparative_statics/optimal_solutions.csv": "3c064ee27599d3086d9b977a1acc75d656f449e69fd06c0868e2cfd5900a78b1",
+    "results/cost_comparative_statics/validation_report.txt": "18a95bc755171824b0dde9d19caf393347069ed808d7939683e63bb1a64c20b9"
+  },
+  "sha256_figures": {
+    "figures/cost_comparative_statics/cross_cost_effects.pdf": "c8bff6e9ef0b31a3860d1921e95135bd50f5ab1c1612b82786c2c478a3e2c506",
+    "figures/cost_comparative_statics/cross_cost_effects.png": "2e3b4b44f40a14bea8c23d3f2abb1a6212ca333a37147a0b2db933b2c849005c",
+    "figures/cost_comparative_statics/k1/baseline_strategy.pdf": "a5f4b9a7c2addd0008b2dbdb5191b288c15d9cad24a16bb374f3be8aeabc6e28",
+    "figures/cost_comparative_statics/k1/baseline_strategy.png": "cc164cabed8a72368e3d96644066e8f4b8459ed7500bad01951a723606136739",
+    "figures/cost_comparative_statics/k1/optimal_allocation.pdf": "b1826fd0c2fe552de41ffe63adb927904bfd0184d9c692482b9447ac733a5f92",
+    "figures/cost_comparative_statics/k1/optimal_allocation.png": "8dc306e6c83abe118858da08a41a285c259f6de9362d5f711fc1c550c8a6ee3b",
+    "figures/cost_comparative_statics/k1/strategic_response.pdf": "b81f3c6e7016184329adf33b341401f1e42c56e343146f0d0a235c12f2e5df89",
+    "figures/cost_comparative_statics/k1/strategic_response.png": "36cd904818efe9538fb0910a3f5211d04482ef41d939225ae904b37e5ee1ac13",
+    "figures/cost_comparative_statics/k1_kappa_I/optimal_allocation.pdf": "d6366bb4b62dbb41cfb180aef765ea88a32563ecbf3cc4cde7ce3fc8915a51b0",
+    "figures/cost_comparative_statics/k1_kappa_I/optimal_allocation.png": "b91b1cd928aaa2b31912cccc46cbb5b1661cffe84fc9f43354bf181cefdab4ce",
+    "figures/cost_comparative_statics/k2/baseline_strategy.pdf": "6ddfeb3babd0c0ce70c1a54f68395d1767b55cae5e9cd5c0d71cc4de3aca9146",
+    "figures/cost_comparative_statics/k2/baseline_strategy.png": "22640ec2188693d9f39b6c7c999fd92fc8d448140c0cacef35617cff9f8b15ca",
+    "figures/cost_comparative_statics/k2/optimal_allocation.pdf": "b5fb96696849cdf8950fdfb20bbe3dcfa4c3f8bb889b52a62167c858422be873",
+    "figures/cost_comparative_statics/k2/optimal_allocation.png": "e6072de385d25416032b0c20384c37dfd3296e8bacc4acd2bbf88fa2076efb00",
+    "figures/cost_comparative_statics/k2/strategic_response.pdf": "10154c5138bf98cbf38f32eb4aaa55737f570389f0b1dea6dd2f1e1a50c2ccf2",
+    "figures/cost_comparative_statics/k2/strategic_response.png": "4846fbffcc8ceaeb61e7af839ecf30c5122069b66b51d7c7ba91834e6285322a",
+    "figures/cost_comparative_statics/kappa_I/optimal_allocation.pdf": "0d077075c4054cd1738dc323382d50d80a611e8b1bec5fa52f1131e350412148",
+    "figures/cost_comparative_statics/kappa_I/optimal_allocation.png": "c143c625519c572d26ce1faf64232321502111963d17acd668fb80eff5fe1ae8",
+    "figures/cost_comparative_statics/kappa_I/strategic_response.pdf": "9b9d83ba63b5cc089229743eca2c0d5c3b6c334d1205dd1d0160692eacf3b796",
+    "figures/cost_comparative_statics/kappa_I/strategic_response.png": "1fe9050825038f9445b26ca86ea56d53f68e2f2db5c11f230a5c6a2eeea4d29c"
+  }
+}
